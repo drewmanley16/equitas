@@ -1,6 +1,48 @@
+<div align="center">
+
 # Equitas
 
-SNAP eligibility verification with zero-knowledge proofs, Hedera NFT portability, and **ARC programmable USDC** via the `SNAPSpender` contract (restricted merchant spend — no separate SNAP-pegged token).
+**Food benefits as digital dollars that only work at approved stores.**
+
+🏆 **Best Use of World, ETHGlobal**
+
+![Swift](https://img.shields.io/badge/Swift-iOS_app-F05138?style=flat-square&logo=swift&logoColor=white)
+![Solidity](https://img.shields.io/badge/Solidity-Foundry-363636?style=flat-square&logo=solidity&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
+![World ID](https://img.shields.io/badge/World_ID-verified-000000?style=flat-square)
+![Hedera](https://img.shields.io/badge/Hedera-testnet-222222?style=flat-square&logo=hedera&logoColor=white)
+
+</div>
+
+## What it does
+
+Equitas is an iPhone app for applying for and spending SNAP (food stamp) benefits. You prove you're a real, unique person with World ID, submit proof of income, and receive your benefit as USDC. A smart contract only lets that USDC be spent at approved merchants, up to your allowance.
+
+## How it works
+
+1. **Verify.** World ID confirms each applicant is a unique person.
+2. **Prove eligibility.** The app scans income documents and creates a proof hash.
+3. **Issue a credential.** The backend mints an eligibility NFT on Hedera testnet with the wallet address, income-proof hash and World ID nullifier.
+4. **Fund.** The backend calculates the benefit and moves that much USDC into the `SNAPSpender` contract.
+5. **Spend.** `SNAPSpender` checks the user, the merchant and the remaining allowance before it pays.
+
+There is no separate benefits token: it's plain USDC with the spending rules enforced on-chain.
+
+## Built with
+
+| Part | Path | Tech |
+|---|---|---|
+| iOS app | [`equitas/`](equitas) | SwiftUI, World ID, document scanning, Face ID |
+| Backend | [`backend/`](backend) | Node.js, Express, TypeScript, Hedera SDK |
+| Contracts | [`blockchain/`](blockchain) | Solidity, Foundry, `SNAPSpender` |
+
+Contributors: [drewmanley16](https://github.com/drewmanley16), [camcoleman](https://github.com/camcoleman)
+
+> Hackathon prototype running on testnets. It isn't connected to any government benefits system.
+
+---
+
+# Development
 
 ## iOS app
 
